@@ -1,0 +1,92 @@
+Loaded verywise 1.3.8
+── Linear mixed model ─────────────────────────────────────── verywise v1.3.8 ──
+• Outcome: Right hemisphere - Cortical thickness
+• Model: ~ RP_group * assessment_wave + sex + birth_weight + gest_age + SES +
+  ethnicity + dep_mother + anx_mother + (1 | idc)
+
+── User input validation and set-up ────────────────────────────────────────────
+⠙ Input and output paths
+✔ Input and output paths [87ms]
+
+⠙ Check settings and prepare environment
+ℹ Using FreeSurfer version 6.0.0
+⠙ Check settings and prepare environment✔ Check settings and prepare environment [910ms]
+
+⠙ Load and transform phenotype
+✔ Load and transform phenotype [34ms]
+
+• Phenotype: 1 dataset of dimensions 2962 x 12.
+
+── Brain data processing ───────────────────────────────────────────────────────
+⠙ Read super-subject file from: '/gpfs/work2/0/einf1049/scratch/sdefina/I2A/RP-…
+✔ Read super-subject file from: '/gpfs/work2/0/einf1049/scratch/sdefina/I2A/RP-…
+
+⠙ Clean and chunk super-subject matrix
+! Ignoring 30,168 vertices (18%) that contained 0 values.
+⠙ Clean and chunk super-subject matrix  These may be located at the edge of the cortical map and are potentially
+  problematic.
+⠙ Clean and chunk super-subject matrix• matching phenotype with brain surface data
+⠙ Clean and chunk super-subject matrix
+⠙ Clean and chunk super-subject matrix11
+⠙ Clean and chunk super-subject matrixobservations were dropped from phenotype.
+⠙ Clean and chunk super-subject matrix✔ Clean and chunk super-subject matrix [10.8s]
+
+→ Ready to run 133674 models (split in 134 chunks).
+
+── Statistical model fitting ───────────────────────────────────────────────────
+⠙ Construct model template
+✔ Construct model template [106ms]
+
+ℹ model includes 16 fixed parameters and 1424 groups
+⠙ Generate file-backed output containers
+✔ Generate file-backed output containers [118ms]
+
+⠙ Fitting linear mixed models... this may take some time
+ℹ Check the 'rh.thickness.progress.log' file for updates.
+⠙ Fitting linear mixed models... this may take some timeUsing cluster of 64 workers
+⠙ Fitting linear mixed models... this may take some time✔ Fitting linear mixed models... this may take some time [2m 10.6s]
+
+
+── Post-processing ─────────────────────────────────────────────────────────────
+ℹ Convert coefficients, SEs, and p-values to .mgh format
+✔ Convert coefficients, SEs, and p-values to .mgh format [10.9s]
+
+ℹ Estimated smoothness = 14
+⠙ Clusterwise correction
+✔ Clusterwise correction [32.4s]
+
+Model fit summary
+• Singular model fits: 0 (0%)
+• AIC: -405.0476 [-3648.5596, 5364.2915] * median [range]
+• Conditional R²: 0.6882 [0.1319, 0.8809]
+• Marginal R²:    0.1518 [0.0202, 0.4508]
+• ICC idc:        0.6277 [0.065, 0.8459]
+Model estimates
+• (Intercept):                                         1 clusters  | 2.6845
+  [1.5061, 4.1668] * median coef [range]
+• RP_groupmultiple RPs:                                0 clusters  |
+• RP_grouppersistent RPs:                              1 clusters  | -0.0168
+  [-0.2457, 0.1474]
+• RP_groupmultiple and persistent RPs:                 0 clusters  |
+• assessment_wave:                                     5 clusters  | -0.066
+  [-0.1735, 0.2084]
+• sexFemale:                                           14 clusters | 0.0019
+  [-0.1128, 0.1348]
+• birth_weight:                                        0 clusters  |
+• gest_age:                                            1 clusters  | 0
+  [-0.0227, 0.0161]
+• SESmiddle:                                           0 clusters  |
+• SEShigh:                                             0 clusters  |
+• ethnicityMinority:                                   4 clusters  | -0.0175
+  [-0.0847, 0.0927]
+• dep_mother:                                          0 clusters  |
+• anx_mother:                                          0 clusters  |
+• RP_groupmultiple RPs:assessment_wave:                0 clusters  |
+• RP_grouppersistent RPs:assessment_wave:              0 clusters  |
+• RP_groupmultiple and persistent RPs:assessment_wave: 0 clusters  |
+
+── Done! :) ────────────────────────────────────────────────────────────────────
+Warning message:
+In subset_supersubject(supsubj_dir = subj_dir, supsubj_file = ss_file,  :
+   ! 11 observations specified in phenotype were not found in `subj_dir`.
+   See issues.log file for details.

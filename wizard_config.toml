@@ -12,9 +12,7 @@
 # ==============================================================================
 
 [results]
-# A path inside this repository, or a directory in a public GitHub repo
-# e.g. folder = "./results" or (slower option) "https://github.com/your-name/your-project/tree/main/results"
-folder = ""
+folder = "./1.RP-brain-longit/results"
 
 # Which software produced them: "verywise" or "QDECR"
 software = "verywise"
@@ -22,16 +20,15 @@ software = "verywise"
 
 [about]
 # Shown in the browser tab, and as the heading on the home page
-#   title = "Associations of Wisdom with Cortical Thickness"
+title = "Associations of RP with longitudinal brain surface"
 
 # Shown on the home page, above the summary of your results. Markdown.
-#   intro = """
-#   Vertex-wise maps from **Defina et al. (2026)** exploring the relationship
-#   between wisdom and cortical thickness.
-#   """
-
+intro = """
+Vertex-wise maps from **Kadiš, Defina et al. (2026)** exploring the relationship
+between Regulartory Problems (RP) and Cortical Surface Area, Thickness, and Grey-White matter ratio.
+"""
 
 [repo]
 # Your own repository. When set, the navbar links to it and notes that this
 # wizard was forked.
-#   url = "https://github.com/your-name/your-project"
+url = "https://github.com/Infant2Adult/RP-brain"
