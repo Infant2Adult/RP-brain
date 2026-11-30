@@ -9,7 +9,7 @@ proj_dir <- "/gpfs/work2/0/einf1049/scratch/sdefina/I2A"
 
 frees_home <- "/home/genr/software/freesurfer/6.0.0/"
 
-outp_dir <- file.path(proj_dir, "RP-brain", "results", "RPbyWave")
+outp_dir <- file.path(proj_dir, "RP-brain", "1.RP-brain-longit", "results", "RPbyWave")
 data_dir <- file.path(proj_dir, "data")
 
 # subj_dir <- "/gpfs/work2/0/einf1049/data/mega_analysis/qdecr"
