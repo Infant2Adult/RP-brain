@@ -9,7 +9,9 @@ subj_dir <- "/gpfs/work2/0/einf1049/data/mega_analysis/qdecr"
 site <- "GenR"
 
 data_dir <- file.path(proj_dir, "data")
-outp_dir <- file.path(proj_dir, "RP-brain-fed", "results")
+outp_dir <- file.path(proj_dir, "RP-brain", "2.RP-brain-crosss", "results")
+
+source(file.path(proj_dir,"RP-brain", "2.RP-brain-crosss", "0.harmonize.R")) # same file at every site
 
 analysis_id <- as.integer(Sys.getenv('SLURM_ARRAY_TASK_ID', unset = 1))
 n_cores <- as.integer(Sys.getenv('SLURM_CPUS_PER_TASK', unset = 1))
@@ -18,23 +20,27 @@ n_cores <- as.integer(Sys.getenv('SLURM_CPUS_PER_TASK', unset = 1))
 hemis <- c('lh','rh')
 outcs <- c('thickness', 'area', 'w_g.pct')
 
-param_grid <- expand.grid('hemi'=hemis, 'outc'=outcs)
+param_grid <- expand.grid('hemi'=hemis, 'outc'=outcs, stringsAsFactors = FALSE)
 
 # Parameter selection --------------------------------------------------------------
 params <- param_grid[analysis_id, ]
+attach(params)
 
-pheno_raw <- haven::read_sav(file.path(data_dir, paste0("pheno_",site,".sav")))
+pheno_raw <- haven::read_sav(file.path(data_dir, paste0("pheno_",site,"_v2.sav")))
 
-# Transform labelled to R factors 
+# Transform labelled to R factors, clean NAs, filter 
 pheno <- pheno_raw |>
   mutate(across(where(haven::is.labelled), forcats::as_factor)) |>
-  filter(!folder_id %in% c("", "NA")) # note: NA not correctly specified!
+  filter(!folder_id %in% c("", "NA"))  # note: NA not correctly specified!
+  
+# NOTE folder_id not correctly specified...check what happened 
+pheno$folder_id <- gsub('ses-01', 'ses-F17', pheno$folder_id)
 
 pheno$RPs <- forcats::fct_recode(pheno$RP_Combined,
-                                 "Never_RPs"               = "Never RP",
-                                 "Multiple_RPs"            = "Multiple RP only",
-                                 "Persistent_RPs"          = "Persistent RP only",
-                                 "Multiple_Persistent_RPs" = "Multiple and persistent RP"
+   "Never_RPs"               = "Never RP",
+   "Multiple_RPs"            = "Multiple RP only",
+   "Persistent_RPs"          = "Persistent RP only",
+   "Multiple_Persistent_RPs" = "Multiple and persistent RP"
 )
 
 pheno$sex <- forcats::fct_recode(pheno$sex,
@@ -47,24 +53,23 @@ pheno$sex <- forcats::fct_recode(pheno$sex,
 # Already coded as Low - Middle - High
 pheno$ses <- pheno$SES
 
+pheno$scanner <- 'GenR'
+
+pheno <- harmonise_pheno(pheno, site)
+
 summary(pheno)
 
+outc_name <- paste0('vw_', outc)
 
-outc_name <- paste0('vw_', params$outc)
-
-covars <- '~ RPs + gest_age + sex + ethnicity + ses' # scanner
-
-formula_spec <- as.formula(paste(outc_name, covars))
+formula_spec <- as.formula(paste(outc_name, formula_rhs))
 
 model_vars <- all.vars(formula_spec)[-1]
 
 pheno |> summarise(across(all_of(model_vars), ~ sum(is.na(.x))))
 
 pheno_cc <- pheno |>
-  filter(include_mri == "include") |>        # you're not filtering this yet — 114 excluded
+  filter(include_mri == "include") |>
   tidyr::drop_na(all_of(model_vars))
-
-hemi <- as.character(params$hemi)
 
 run_vw_fed_local(
   site_name = site,

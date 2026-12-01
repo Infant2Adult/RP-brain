@@ -10,50 +10,60 @@ The following objects are masked from ‘package:base’:
     intersect, setdiff, setequal, union
 
 Loaded verywise 1.3.8
-      IDG        folder_id          include_mri  
- Min.   :   1   Length:2325        exclude: 114  
- 1st Qu.:2403   Class :character   include:2211  
- Median :5047   Mode  :character                 
- Mean   :4945                                    
- 3rd Qu.:7340                                    
- Max.   :9836                                    
-                                                 
-                     RP_Combined       sex        birth_weight     gest_age    
- Never RP                  : 848   Male  :1159   Min.   : 635   Min.   :25.86  
- Multiple RP only          : 144   Female:1166   1st Qu.:3100   1st Qu.:39.00  
- Persistent RP only        :  24                 Median :3462   Median :40.14  
- Multiple and persistent RP:  31                 Mean   :3428   Mean   :39.76  
- NA's                      :1278                 3rd Qu.:3809   3rd Qu.:41.00  
-                                                 Max.   :5610   Max.   :43.43  
-                                                 NA's   :3      NA's   :18     
-     SES         ethnicity       scanner                       RPs      
- Low   :315   Majority:1518   Min.   :1   Never_RPs              : 848  
- Middle:861   Minority: 768   1st Qu.:1   Multiple_RPs           : 144  
- High  :802   NA's    :  39   Median :1   Persistent_RPs         :  24  
- NA's  :347                   Mean   :1   Multiple_Persistent_RPs:  31  
-                              3rd Qu.:1   NA's                   :1278  
-                              Max.   :1                                 
-                                                                        
-     ses     
- Low   :315  
- Middle:861  
- High  :802  
- NA's  :347  
-             
-             
-             
-# A tibble: 1 × 5
-    RPs gest_age   sex ethnicity   ses
-  <int>    <int> <int>     <int> <int>
-1  1278       18     0        39   347
+      IDG         subject_id           cohort           folder_id        
+ Min.   :    1   Length:9902        Length:9902        Length:9902       
+ 1st Qu.: 2476   Class :character   Class :character   Class :character  
+ Median : 4952   Mode  :character   Mode  :character   Mode  :character  
+ Mean   : 4955                                                           
+ 3rd Qu.: 7428                                                           
+ Max.   :10634                                                           
+                                                                         
+  include_mri                       RP_Combined       sex          age_mri     
+ exclude:2841   Never RP                  :2252   Male  :4937   Min.   : 0.00  
+ include:2330   Multiple RP only          : 508   Female:4807   1st Qu.:18.09  
+ NA's   :4731   Persistent RP only        :  87   NA's  : 158   Median :18.66  
+                Multiple and persistent RP:  81                 Mean   :18.67  
+                NA's                      :6974                 3rd Qu.:19.08  
+                                                                Max.   :21.70  
+                                                                NA's   :7346   
+  birth_weight     gest_age         SES          ethnicity   
+ Min.   : 150   Min.   :19.86   Low   :1386   Majority:4948  
+ 1st Qu.:3050   1st Qu.:39.00   Middle:2485   Minority:4273  
+ Median :3410   Median :40.00   High  :2022   NA's    : 681  
+ Mean   :3385   Mean   :39.70   NA's  :4009                  
+ 3rd Qu.:3750   3rd Qu.:41.00                                
+ Max.   :5610   Max.   :43.71                                
+ NA's   :240    NA's   :244                                  
+   scanner                               RPs           ses       scn_BLS_Site2
+ Length:9902        Never_RPs              :2252   Low   :1386   Min.   :0    
+ Class :character   Multiple_RPs           : 508   Middle:2485   1st Qu.:0    
+ Mode  :character   Persistent_RPs         :  87   High  :2022   Median :0    
+                    Multiple_Persistent_RPs:  81   NA's  :4009   Mean   :0    
+                    NA's                   :6974                 3rd Qu.:0    
+                                                                 Max.   :0    
+                                                                              
+ scn_BLS_Site3 scn_BLS_Site4
+ Min.   :0     Min.   :0    
+ 1st Qu.:0     1st Qu.:0    
+ Median :0     Median :0    
+ Mean   :0     Mean   :0    
+ 3rd Qu.:0     3rd Qu.:0    
+ Max.   :0     Max.   :0    
+                            
+# A tibble: 1 × 10
+    RPs   sex age_mri birth_weight gest_age   ses ethnicity scn_BLS_Site2
+  <int> <int>   <int>        <int>    <int> <int>     <int>         <int>
+1  6974   158    7346          240      244  4009       681             0
+# ℹ 2 more variables: scn_BLS_Site3 <int>, scn_BLS_Site4 <int>
 ── Distributed linear mixed model (step 1: local) ─────────── verywise v1.3.8 ──
 • Outcome: Right hemisphere - Cortical surface area (white surface)
-• Model: ~ RPs + gest_age + sex + ethnicity + ses
+• Model: ~ RPs + sex + age_mri + birth_weight + gest_age + ses + ethnicity +
+  scn_BLS_Site2 + scn_BLS_Site3 + scn_BLS_Site4
 • Site: GenR
 
 ── User input validation and set-up ────────────────────────────────────────────
 ⠙ Input and output paths
-✔ Input and output paths [76ms]
+✔ Input and output paths [77ms]
 
 ⠙ Check settings and prepare environment
 ✔ Check settings and prepare environment [12ms]
@@ -61,111 +71,14 @@ Loaded verywise 1.3.8
 ⠙ Load and transform phenotype
 ✔ Load and transform phenotype [9ms]
 
-• Phenotype dimensions: 913 x 12.
+• Phenotype dimensions: 949 x 18.
 
 ── Brain data processing ───────────────────────────────────────────────────────
 ⠙ Build (rh, area) super-subject matrix
-ℹ 913/913 surf files found.
-⠙ Build (rh, area) super-subject matrix✔ Build (rh, area) super-subject matrix [1.1s]
+Error in build_supersubject(subj_dir = subj_dir, folder_ids = folder_ids,  : 
+  40 observations specified in phenotype were not found in `subj_dir`.
+Is your `folder_id` correctly specified?
+Calls: run_vw_fed_local -> build_supersubject
+✖ Build (rh, area) super-subject matrix [4.5s]
 
-⠙ Populate super-subject matrix
-Using cluster of 64 workers
-⠙ Populate super-subject matrix• saving supersubject matrix to .rds file.
-⠙ Populate super-subject matrix✔ Populate super-subject matrix [1m 19.7s]
-
-⠙ Clean and chunk super-subject matrix
-! Ignoring 17,313 vertices (11%) that contained 0 values.
-⠙ Clean and chunk super-subject matrix  These may be located at the edge of the cortical map and are potentially
-  problematic.
-⠙ Clean and chunk super-subject matrix• matching phenotype with brain surface data
-⠙ Clean and chunk super-subject matrix✔ Clean and chunk super-subject matrix [4.1s]
-
-
-── Local summary stats extraction ──────────────────────────────────────────────
-⠙ Collect "static" (i.e. not vertex-dependent) site stats
-✔ Collect "static" (i.e. not vertex-dependent) site stats [12ms]
-
-⠙ Generate file-backed output containers
-✔ Generate file-backed output containers [8ms]
-
-⠙ Collect vertex-dependent site stats... this may take some time
-Using cluster of 64 workers
-⠙ Collect vertex-dependent site stats... this may take some time✔ Collect vertex-dependent site stats... this may take some time [5.3s]
-
-
-── Done! :) ────────────────────────────────────────────────────────────────────
-$n_obs
-[1] 913
-
-$terms
-[1] "(Intercept)"                "RPsMultiple_RPs"           
-[3] "RPsPersistent_RPs"          "RPsMultiple_Persistent_RPs"
-[5] "gest_age"                   "sexFemale"                 
-[7] "ethnicityMinority"          "sesMiddle"                 
-[9] "sesHigh"                   
-
-$XtX
-                           (Intercept) RPsMultiple_RPs RPsPersistent_RPs
-(Intercept)                      913.0         114.000           19.0000
-RPsMultiple_RPs                  114.0         114.000            0.0000
-RPsPersistent_RPs                 19.0           0.000           19.0000
-RPsMultiple_Persistent_RPs        26.0           0.000            0.0000
-gest_age                       36480.6        4554.086          760.0143
-sexFemale                        456.0          55.000           10.0000
-ethnicityMinority                236.0          39.000            8.0000
-sesMiddle                        364.0          40.000            9.0000
-sesHigh                          462.0          55.000            7.0000
-                           RPsMultiple_Persistent_RPs     gest_age sexFemale
-(Intercept)                                    26.000   36480.6000    456.00
-RPsMultiple_RPs                                 0.000    4554.0857     55.00
-RPsPersistent_RPs                               0.000     760.0143     10.00
-RPsMultiple_Persistent_RPs                     26.000    1040.7429     13.00
-gest_age                                     1040.743 1460456.3102  18208.76
-sexFemale                                      13.000   18208.7571    456.00
-ethnicityMinority                               8.000    9394.1000    122.00
-sesMiddle                                      12.000   14511.1714    195.00
-sesHigh                                        13.000   18495.0000    218.00
-                           ethnicityMinority sesMiddle sesHigh
-(Intercept)                            236.0    364.00     462
-RPsMultiple_RPs                         39.0     40.00      55
-RPsPersistent_RPs                        8.0      9.00       7
-RPsMultiple_Persistent_RPs               8.0     12.00      13
-gest_age                              9394.1  14511.17   18495
-sexFemale                              122.0    195.00     218
-ethnicityMinority                      236.0     92.00      91
-sesMiddle                               92.0    364.00       0
-sesHigh                                 91.0      0.00     462
-
-$X1
-               (Intercept)            RPsMultiple_RPs 
-                     913.0                      114.0 
-         RPsPersistent_RPs RPsMultiple_Persistent_RPs 
-                      19.0                       26.0 
-                  gest_age                  sexFemale 
-                   36480.6                      456.0 
-         ethnicityMinority                  sesMiddle 
-                     236.0                      364.0 
-                   sesHigh 
-                     462.0 
-
-$fs_template
-[1] "fsaverage"
-
-$n_good_vx
-[1] 146529
-
-$date_created
-[1] "30-11-2026 13:16"
-
-$verywise_version
-[1] "1.3.8"
-
-$XtY
-A Filebacked Big Matrix of type 'float' with 9 rows and 163842 columns.
-
-$psumsY
-A Filebacked Big Matrix of type 'float' with 2 rows and 163842 columns.
-
-Warning message:
-In e$fun(obj, substitute(ex), parent.frame(), e$data) :
-  already exporting variable(s): X
+Execution halted
