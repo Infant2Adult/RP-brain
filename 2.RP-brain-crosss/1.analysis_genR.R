@@ -26,15 +26,12 @@ param_grid <- expand.grid('hemi'=hemis, 'outc'=outcs, stringsAsFactors = FALSE)
 params <- param_grid[analysis_id, ]
 attach(params)
 
-pheno_raw <- haven::read_sav(file.path(data_dir, paste0("pheno_",site,"_v2.sav")))
+pheno_raw <- haven::read_sav(file.path(data_dir, paste0("pheno_",site,"_final.sav")))
 
 # Transform labelled to R factors, clean NAs, filter 
 pheno <- pheno_raw |>
   mutate(across(where(haven::is.labelled), forcats::as_factor)) |>
   filter(!folder_id %in% c("", "NA"))  # note: NA not correctly specified!
-  
-# NOTE folder_id not correctly specified...check what happened 
-pheno$folder_id <- gsub('ses-01', 'ses-F17', pheno$folder_id)
 
 pheno$RPs <- forcats::fct_recode(pheno$RP_Combined,
    "Never_RPs"               = "Never RP",
@@ -82,5 +79,4 @@ run_vw_fed_local(
   save_ss   = TRUE,
   n_cores   = n_cores)
 
-  
 # compress_local(outp_dir, site) # Run after the entire array is finished

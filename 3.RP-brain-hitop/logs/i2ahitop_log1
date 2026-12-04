@@ -1,0 +1,99 @@
+Loaded verywise 1.3.10
+── Linear model ──────────────────────────────────────────── verywise v1.3.10 ──
+• Outcome: Left hemisphere - Cortical thickness
+• Model: ~ RP_Combined + sex + age_mri + birth_weight + SES + ethnicity +
+  dep_mother + anx_mother
+
+── User input validation and set-up ────────────────────────────────────────────
+⠙ Input and output paths
+✔ Input and output paths [215ms]
+
+⠙ Check settings and prepare environment
+ℹ Using FreeSurfer version 6.0.0
+⠙ Check settings and prepare environment✔ Check settings and prepare environment [929ms]
+
+⠙ Load and transform phenotype
+✔ Load and transform phenotype [252ms]
+
+• Phenotype: 20 datasets of dimensions 1449 x 14.
+
+── Brain data processing ───────────────────────────────────────────────────────
+⠙ Build (lh, thickness) super-subject matrix
+ℹ 1449/1449 surf files found.
+⠙ Build (lh, thickness) super-subject matrix✔ Build (lh, thickness) super-subject matrix [19.8s]
+
+⠙ Populate super-subject matrix
+Using cluster of 64 workers
+⠙ Populate super-subject matrix• saving supersubject matrix to .rds file.
+⠙ Populate super-subject matrix✔ Populate super-subject matrix [2m 2.9s]
+
+⠙ Clean and chunk super-subject matrix
+! Ignoring 17,890 vertices (11%) that contained 0 values.
+⠙ Clean and chunk super-subject matrix  These may be located at the edge of the cortical map and are potentially
+  problematic.
+⠙ Clean and chunk super-subject matrix✔ Clean and chunk super-subject matrix [11.5s]
+
+→ Ready to run 145952 models (split in 146 chunks).
+
+── Statistical model fitting ───────────────────────────────────────────────────
+⠙ Pre-compute design matrices
+✔ Pre-compute design matrices [46ms]
+
+ℹ model includes 12 parameters and 1437 residual degrees of freedom
+⠙ Generate file-backed output containers
+✔ Generate file-backed output containers [48ms]
+
+⠙ Fitting linear models... this may take some time
+ℹ Check the 'lh.thickness.progress.log' file for updates.
+⠙ Fitting linear models... this may take some timeUsing cluster of 64 workers
+⠙ Fitting linear models... this may take some time✔ Fitting linear models... this may take some time [19.6s]
+
+
+── Post-processing ─────────────────────────────────────────────────────────────
+ℹ Convert coefficients, SEs, and p-values to .mgh format
+✔ Convert coefficients, SEs, and p-values to .mgh format [5.6s]
+
+Model fit summary
+• R²:          0.0129 [0.0016, 0.0616] * median [range]
+• Adjusted R²: 0.0053 [-0.0061, 0.0545]
+• Residual SD: 0.2567 [0.1331, 0.589]
+• AIC:         185.3186 [-1717.5615, 2591.8833]
+ℹ Estimated smoothness = 14
+⠙ Clusterwise correction (MCZ)
+✔ Clusterwise correction (MCZ) [24.5s]
+
+ℹ MCZ cluster-wise correction
+Model estimates
+• (Intercept):                       1 clusters  | 2.9209 [1.1861, 4.6593] *
+  median coef [range]
+• RP_CombinedMultiple_RP:            0 clusters  |
+• RP_CombinedPersistent_RP:          0 clusters  |
+• RP_CombinedMultiple_Persistent_RP: 0 clusters  |
+• sexFemale:                         19 clusters | 0.0101 [-0.099, 0.1596]
+• age_mri:                           5 clusters  | -0.0155 [-0.0811, 0.0416]
+• birth_weight:                      5 clusters  | 0 [-1e-04, 1e-04]
+• SESMiddle:                         0 clusters  |
+• SESHigh:                           0 clusters  |
+• ethnicityMinority:                 4 clusters  | -0.0169 [-0.0813, 0.1218]
+• dep_mother:                        0 clusters  |
+• anx_mother:                        0 clusters  |
+
+── Done! :) ────────────────────────────────────────────────────────────────────
+$coef
+A Filebacked Big Matrix of type 'float' with 12 rows and 163842 columns.
+
+$se
+A Filebacked Big Matrix of type 'float' with 12 rows and 163842 columns.
+
+$p
+A Filebacked Big Matrix of type 'float' with 12 rows and 163842 columns.
+
+$mfit
+A Filebacked Big Matrix of type 'float' with 4 rows and 163842 columns.
+
+$resid
+A Filebacked Big Matrix of type 'float' with 1449 rows and 163842 columns.
+
+$mcz_clust
+A Filebacked Big Matrix of type 'float' with 12 rows and 163842 columns.
+

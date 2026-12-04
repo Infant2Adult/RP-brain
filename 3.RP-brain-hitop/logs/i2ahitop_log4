@@ -1,0 +1,99 @@
+Loaded verywise 1.3.10
+── Linear model ──────────────────────────────────────────── verywise v1.3.10 ──
+• Outcome: Right hemisphere - Cortical surface area (white surface)
+• Model: ~ RP_Combined + sex + age_mri + birth_weight + SES + ethnicity +
+  dep_mother + anx_mother
+
+── User input validation and set-up ────────────────────────────────────────────
+⠙ Input and output paths
+✔ Input and output paths [68ms]
+
+⠙ Check settings and prepare environment
+ℹ Using FreeSurfer version 6.0.0
+⠙ Check settings and prepare environment✔ Check settings and prepare environment [960ms]
+
+⠙ Load and transform phenotype
+✔ Load and transform phenotype [248ms]
+
+• Phenotype: 20 datasets of dimensions 1449 x 14.
+
+── Brain data processing ───────────────────────────────────────────────────────
+⠙ Build (rh, area) super-subject matrix
+ℹ 1449/1449 surf files found.
+⠙ Build (rh, area) super-subject matrix✔ Build (rh, area) super-subject matrix [19.8s]
+
+⠙ Populate super-subject matrix
+Using cluster of 64 workers
+⠙ Populate super-subject matrix• saving supersubject matrix to .rds file.
+⠙ Populate super-subject matrix✔ Populate super-subject matrix [1m 2.2s]
+
+⠙ Clean and chunk super-subject matrix
+! Ignoring 17,593 vertices (11%) that contained 0 values.
+⠙ Clean and chunk super-subject matrix  These may be located at the edge of the cortical map and are potentially
+  problematic.
+⠙ Clean and chunk super-subject matrix✔ Clean and chunk super-subject matrix [5.2s]
+
+→ Ready to run 146249 models (split in 147 chunks).
+
+── Statistical model fitting ───────────────────────────────────────────────────
+⠙ Pre-compute design matrices
+✔ Pre-compute design matrices [38ms]
+
+ℹ model includes 12 parameters and 1437 residual degrees of freedom
+⠙ Generate file-backed output containers
+✔ Generate file-backed output containers [31ms]
+
+⠙ Fitting linear models... this may take some time
+ℹ Check the 'rh.area.progress.log' file for updates.
+⠙ Fitting linear models... this may take some timeUsing cluster of 64 workers
+⠙ Fitting linear models... this may take some time✔ Fitting linear models... this may take some time [19.2s]
+
+
+── Post-processing ─────────────────────────────────────────────────────────────
+ℹ Convert coefficients, SEs, and p-values to .mgh format
+✔ Convert coefficients, SEs, and p-values to .mgh format [11s]
+
+Model fit summary
+• R²:          0.0959 [0.0114, 0.217] * median [range]
+• Adjusted R²: 0.089 [0.0039, 0.211]
+• Residual SD: 0.1081 [0.0244, 0.2139]
+• AIC:         -2321.8738 [-6636.8926, -343.8682]
+ℹ Estimated smoothness = 23
+⠙ Clusterwise correction (MCZ)
+✔ Clusterwise correction (MCZ) [27.7s]
+
+ℹ MCZ cluster-wise correction
+Model estimates
+• (Intercept):                       1 clusters  | 0.4567 [0.221, 1.1674] *
+  median coef [range]
+• RP_CombinedMultiple_RP:            0 clusters  |
+• RP_CombinedPersistent_RP:          1 clusters  | -0.0074 [-0.0921, 0.0435]
+• RP_CombinedMultiple_Persistent_RP: 1 clusters  | -0.02 [-0.0962, 0.0468]
+• sexFemale:                         1 clusters  | -0.0515 [-0.1517, -0.0049]
+• age_mri:                           0 clusters  |
+• birth_weight:                      2 clusters  | 0 [0, 1e-04]
+• SESMiddle:                         2 clusters  | 0.0104 [-0.026, 0.0508]
+• SESHigh:                           7 clusters  | 0.0215 [-0.0087, 0.0683]
+• ethnicityMinority:                 2 clusters  | -0.0073 [-0.0479, 0.0101]
+• dep_mother:                        0 clusters  |
+• anx_mother:                        0 clusters  |
+
+── Done! :) ────────────────────────────────────────────────────────────────────
+$coef
+A Filebacked Big Matrix of type 'float' with 12 rows and 163842 columns.
+
+$se
+A Filebacked Big Matrix of type 'float' with 12 rows and 163842 columns.
+
+$p
+A Filebacked Big Matrix of type 'float' with 12 rows and 163842 columns.
+
+$mfit
+A Filebacked Big Matrix of type 'float' with 4 rows and 163842 columns.
+
+$resid
+A Filebacked Big Matrix of type 'float' with 1449 rows and 163842 columns.
+
+$mcz_clust
+A Filebacked Big Matrix of type 'float' with 12 rows and 163842 columns.
+

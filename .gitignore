@@ -8,9 +8,11 @@ __pycache__/
 # Ignore all result files by default
 1.RP-brain-longit/results/**
 2.RP-brain-crosss/results/ss
+3.RP-brain-hitop/results/**
 
 # But allow traversal into result subdirectories
 !1.RP-brain-longit/results/**/
+!3.RP-brain-hitop/results/**/
 
 # Keep summaries
 !*.summary.yml
@@ -19,8 +21,7 @@ __pycache__/
 # ICC and R2 maps
 !*.icc[0-9].mgh
 !*.aic.mgh
-!*.r2c.mgh
-!*.r2m.mgh
+!*.r2*.mgh
 # Keep cluster-wise occurrence-number maps
 !*.cache.th30.abs.sig.ocn.mgh
 !*.p.mgh

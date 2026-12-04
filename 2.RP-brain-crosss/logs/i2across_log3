@@ -9,53 +9,53 @@ The following objects are masked from ‘package:base’:
 
     intersect, setdiff, setequal, union
 
-Loaded verywise 1.3.8
-      IDG         subject_id           cohort           folder_id        
- Min.   :    1   Length:9902        Length:9902        Length:9902       
- 1st Qu.: 2476   Class :character   Class :character   Class :character  
- Median : 4952   Mode  :character   Mode  :character   Mode  :character  
- Mean   : 4955                                                           
- 3rd Qu.: 7428                                                           
- Max.   :10634                                                           
-                                                                         
-  include_mri                       RP_Combined       sex          age_mri     
- exclude:2841   Never RP                  :2252   Male  :4937   Min.   : 0.00  
- include:2330   Multiple RP only          : 508   Female:4807   1st Qu.:18.09  
- NA's   :4731   Persistent RP only        :  87   NA's  : 158   Median :18.66  
-                Multiple and persistent RP:  81                 Mean   :18.67  
-                NA's                      :6974                 3rd Qu.:19.08  
-                                                                Max.   :21.70  
-                                                                NA's   :7346   
-  birth_weight     gest_age         SES          ethnicity   
- Min.   : 150   Min.   :19.86   Low   :1386   Majority:4948  
- 1st Qu.:3050   1st Qu.:39.00   Middle:2485   Minority:4273  
- Median :3410   Median :40.00   High  :2022   NA's    : 681  
- Mean   :3385   Mean   :39.70   NA's  :4009                  
- 3rd Qu.:3750   3rd Qu.:41.00                                
- Max.   :5610   Max.   :43.71                                
- NA's   :240    NA's   :244                                  
-   scanner                               RPs           ses       scn_BLS_Site2
- Length:9902        Never_RPs              :2252   Low   :1386   Min.   :0    
- Class :character   Multiple_RPs           : 508   Middle:2485   1st Qu.:0    
- Mode  :character   Persistent_RPs         :  87   High  :2022   Median :0    
-                    Multiple_Persistent_RPs:  81   NA's  :4009   Mean   :0    
-                    NA's                   :6974                 3rd Qu.:0    
-                                                                 Max.   :0    
-                                                                              
- scn_BLS_Site3 scn_BLS_Site4
- Min.   :0     Min.   :0    
- 1st Qu.:0     1st Qu.:0    
- Median :0     Median :0    
- Mean   :0     Mean   :0    
- 3rd Qu.:0     3rd Qu.:0    
- Max.   :0     Max.   :0    
-                            
+Loaded verywise 1.3.10
+      IDG        folder_id          include_mri  
+ Min.   :   1   Length:2211        exclude:   0  
+ 1st Qu.:2360   Class :character   include:2211  
+ Median :5007   Mode  :character                 
+ Mean   :4923                                    
+ 3rd Qu.:7320                                    
+ Max.   :9836                                    
+                                                 
+                     RP_Combined       sex          age_mri       birth_weight 
+ Never RP                  : 810   Male  :1089   Min.   :16.19   Min.   : 635  
+ Multiple RP only          : 134   Female:1122   1st Qu.:18.08   1st Qu.:3100  
+ Persistent RP only        :  22                 Median :18.65   Median :3470  
+ Multiple and persistent RP:  28                 Mean   :18.64   Mean   :3431  
+ NA's                      :1217                 3rd Qu.:19.06   3rd Qu.:3810  
+                                                 Max.   :21.41   Max.   :5610  
+                                                                 NA's   :3     
+    gest_age         SES         ethnicity      scanner         
+ Min.   :25.86   Low   :287   Majority:1463   Length:2211       
+ 1st Qu.:39.00   Middle:822   Minority: 712   Class :character  
+ Median :40.14   High  :777   NA's    :  36   Mode  :character  
+ Mean   :39.77   NA's  :325                                     
+ 3rd Qu.:41.00                                                  
+ Max.   :43.43                                                  
+ NA's   :17                                                     
+                      RPs           ses      scn_BLS_Site2 scn_BLS_Site3
+ Never_RPs              : 810   Low   :287   Min.   :0     Min.   :0    
+ Multiple_RPs           : 134   Middle:822   1st Qu.:0     1st Qu.:0    
+ Persistent_RPs         :  22   High  :777   Median :0     Median :0    
+ Multiple_Persistent_RPs:  28   NA's  :325   Mean   :0     Mean   :0    
+ NA's                   :1217                3rd Qu.:0     3rd Qu.:0    
+                                             Max.   :0     Max.   :0    
+                                                                        
+ scn_BLS_Site4
+ Min.   :0    
+ 1st Qu.:0    
+ Median :0    
+ Mean   :0    
+ 3rd Qu.:0    
+ Max.   :0    
+              
 # A tibble: 1 × 10
     RPs   sex age_mri birth_weight gest_age   ses ethnicity scn_BLS_Site2
   <int> <int>   <int>        <int>    <int> <int>     <int>         <int>
-1  6974   158    7346          240      244  4009       681             0
+1  1217     0       0            3       17   325        36             0
 # ℹ 2 more variables: scn_BLS_Site3 <int>, scn_BLS_Site4 <int>
-── Distributed linear mixed model (step 1: local) ─────────── verywise v1.3.8 ──
+── Distributed linear mixed model (step 1: local) ────────── verywise v1.3.10 ──
 • Outcome: Left hemisphere - Cortical surface area (white surface)
 • Model: ~ RPs + sex + age_mri + birth_weight + gest_age + ses + ethnicity +
   scn_BLS_Site2 + scn_BLS_Site3 + scn_BLS_Site4
@@ -63,7 +63,7 @@ Loaded verywise 1.3.8
 
 ── User input validation and set-up ────────────────────────────────────────────
 ⠙ Input and output paths
-✔ Input and output paths [118ms]
+✔ Input and output paths [74ms]
 
 ⠙ Check settings and prepare environment
 ✔ Check settings and prepare environment [12ms]
@@ -71,14 +71,162 @@ Loaded verywise 1.3.8
 ⠙ Load and transform phenotype
 ✔ Load and transform phenotype [8ms]
 
-• Phenotype dimensions: 949 x 18.
+• Phenotype dimensions: 912 x 16.
 
 ── Brain data processing ───────────────────────────────────────────────────────
 ⠙ Build (lh, area) super-subject matrix
-Error in build_supersubject(subj_dir = subj_dir, folder_ids = folder_ids,  : 
-  40 observations specified in phenotype were not found in `subj_dir`.
-Is your `folder_id` correctly specified?
-Calls: run_vw_fed_local -> build_supersubject
-✖ Build (lh, area) super-subject matrix [5s]
+ℹ 912/912 surf files found.
+⠙ Build (lh, area) super-subject matrix✔ Build (lh, area) super-subject matrix [3.7s]
 
-Execution halted
+⠙ Populate super-subject matrix
+Using cluster of 64 workers
+⠙ Populate super-subject matrix• saving supersubject matrix to .rds file.
+⠙ Populate super-subject matrix✔ Populate super-subject matrix [1m 46.8s]
+
+⠙ Clean and chunk super-subject matrix
+! Ignoring 16,838 vertices (10%) that contained 0 values.
+⠙ Clean and chunk super-subject matrix  These may be located at the edge of the cortical map and are potentially
+  problematic.
+⠙ Clean and chunk super-subject matrix✔ Clean and chunk super-subject matrix [4.1s]
+
+• matching phenotype with brain surface data
+
+── Local summary stats extraction ──────────────────────────────────────────────
+⠙ Collect "static" (i.e. not vertex-dependent) site stats
+✔ Collect "static" (i.e. not vertex-dependent) site stats [15ms]
+
+⠙ Generate file-backed output containers
+✔ Generate file-backed output containers [6ms]
+
+⠙ Collect vertex-dependent site stats... this may take some time
+Using cluster of 64 workers
+⠙ Collect vertex-dependent site stats... this may take some time✔ Collect vertex-dependent site stats... this may take some time [6.6s]
+
+
+── Done! :) ────────────────────────────────────────────────────────────────────
+$n_obs
+[1] 912
+
+$terms
+ [1] "(Intercept)"                "RPsMultiple_RPs"           
+ [3] "RPsPersistent_RPs"          "RPsMultiple_Persistent_RPs"
+ [5] "sexFemale"                  "age_mri"                   
+ [7] "birth_weight"               "gest_age"                  
+ [9] "sesMiddle"                  "sesHigh"                   
+[11] "ethnicityMinority"          "scn_BLS_Site2"             
+[13] "scn_BLS_Site3"              "scn_BLS_Site4"             
+
+$XtX
+                           (Intercept) RPsMultiple_RPs RPsPersistent_RPs
+(Intercept)                     912.00         114.000           19.0000
+RPsMultiple_RPs                 114.00         114.000            0.0000
+RPsPersistent_RPs                19.00           0.000           19.0000
+RPsMultiple_Persistent_RPs       25.00           0.000            0.0000
+sexFemale                       456.00          55.000           10.0000
+age_mri                       16772.09        2126.984          348.0383
+birth_weight                3190654.00      396415.000        69640.0000
+gest_age                      36438.60        4554.086          760.0143
+sesMiddle                       363.00          40.000            9.0000
+sesHigh                         462.00          55.000            7.0000
+ethnicityMinority               235.00          39.000            8.0000
+scn_BLS_Site2                     0.00           0.000            0.0000
+scn_BLS_Site3                     0.00           0.000            0.0000
+scn_BLS_Site4                     0.00           0.000            0.0000
+                           RPsMultiple_Persistent_RPs   sexFemale      age_mri
+(Intercept)                                   25.0000     456.000 1.677209e+04
+RPsMultiple_RPs                                0.0000      55.000 2.126984e+03
+RPsPersistent_RPs                              0.0000      10.000 3.480383e+02
+RPsMultiple_Persistent_RPs                    25.0000      13.000 4.555400e+02
+sexFemale                                     13.0000     456.000 8.383086e+03
+age_mri                                      455.5400    8383.086 3.088578e+05
+birth_weight                               84770.0000 1560089.000 5.868357e+07
+gest_age                                     998.7429   18208.757 6.701043e+05
+sesMiddle                                     11.0000     195.000 6.661793e+03
+sesHigh                                       13.0000     218.000 8.511258e+03
+ethnicityMinority                              7.0000     122.000 4.322141e+03
+scn_BLS_Site2                                  0.0000       0.000 0.000000e+00
+scn_BLS_Site3                                  0.0000       0.000 0.000000e+00
+scn_BLS_Site4                                  0.0000       0.000 0.000000e+00
+                           birth_weight     gest_age   sesMiddle     sesHigh
+(Intercept)                     3190654 3.643860e+04     363.000     462.000
+RPsMultiple_RPs                  396415 4.554086e+03      40.000      55.000
+RPsPersistent_RPs                 69640 7.600143e+02       9.000       7.000
+RPsMultiple_Persistent_RPs        84770 9.987429e+02      11.000      13.000
+sexFemale                       1560089 1.820876e+04     195.000     218.000
+age_mri                        58683567 6.701043e+05    6661.793    8511.258
+birth_weight                11440699286 1.280305e+08 1255452.000 1637907.000
+gest_age                      128030488 1.458692e+06   14469.171   18495.000
+sesMiddle                       1255452 1.446917e+04     363.000       0.000
+sesHigh                         1637907 1.849500e+04       0.000     462.000
+ethnicityMinority                801283 9.352100e+03      91.000      91.000
+scn_BLS_Site2                         0 0.000000e+00       0.000       0.000
+scn_BLS_Site3                         0 0.000000e+00       0.000       0.000
+scn_BLS_Site4                         0 0.000000e+00       0.000       0.000
+                           ethnicityMinority scn_BLS_Site2 scn_BLS_Site3
+(Intercept)                          235.000             0             0
+RPsMultiple_RPs                       39.000             0             0
+RPsPersistent_RPs                      8.000             0             0
+RPsMultiple_Persistent_RPs             7.000             0             0
+sexFemale                            122.000             0             0
+age_mri                             4322.141             0             0
+birth_weight                      801283.000             0             0
+gest_age                            9352.100             0             0
+sesMiddle                             91.000             0             0
+sesHigh                               91.000             0             0
+ethnicityMinority                    235.000             0             0
+scn_BLS_Site2                          0.000             0             0
+scn_BLS_Site3                          0.000             0             0
+scn_BLS_Site4                          0.000             0             0
+                           scn_BLS_Site4
+(Intercept)                            0
+RPsMultiple_RPs                        0
+RPsPersistent_RPs                      0
+RPsMultiple_Persistent_RPs             0
+sexFemale                              0
+age_mri                                0
+birth_weight                           0
+gest_age                               0
+sesMiddle                              0
+sesHigh                                0
+ethnicityMinority                      0
+scn_BLS_Site2                          0
+scn_BLS_Site3                          0
+scn_BLS_Site4                          0
+
+$X1
+               (Intercept)            RPsMultiple_RPs 
+                    912.00                     114.00 
+         RPsPersistent_RPs RPsMultiple_Persistent_RPs 
+                     19.00                      25.00 
+                 sexFemale                    age_mri 
+                    456.00                   16772.09 
+              birth_weight                   gest_age 
+                3190654.00                   36438.60 
+                 sesMiddle                    sesHigh 
+                    363.00                     462.00 
+         ethnicityMinority              scn_BLS_Site2 
+                    235.00                       0.00 
+             scn_BLS_Site3              scn_BLS_Site4 
+                      0.00                       0.00 
+
+$fs_template
+[1] "fsaverage"
+
+$n_good_vx
+[1] 147004
+
+$date_created
+[1] "04-12-2026 15:25"
+
+$verywise_version
+[1] "1.3.10"
+
+$XtY
+A Filebacked Big Matrix of type 'float' with 14 rows and 163842 columns.
+
+$psumsY
+A Filebacked Big Matrix of type 'float' with 2 rows and 163842 columns.
+
+Warning message:
+In e$fun(obj, substitute(ex), parent.frame(), e$data) :
+  already exporting variable(s): X
